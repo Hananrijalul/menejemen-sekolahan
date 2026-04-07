@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - Sistem Sekolah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/datasiswa.css">
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-container">
+            <i class="fa-solid fa-school"></i>
+            <h2>SMK N 1 BANYUDONO</h2>
+        </div>
+
+        <ul class="menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="datasiswa.html" class="active"><i class="fa-solid fa-users"></i> Data Siswa</a></li>
+            <li><a href="daftarguru.html"><i class="fa-solid fa-chalkboard-user"></i> Data Guru</a></li>
+            <li><a href="matapelajaran.html"><i class="fa-solid fa-book"></i> Mata Pelajaran</a></li>
+        </ul>
+
+        <button class="logout-btn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar
+        </button>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Data Siswa</h1>
+                <span class="breadcrumb">Dashboard / Data Siswa</span>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+
+            <div class="table-toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Cari Nama / NIS...">
+                    </div>
+                </div>
+
+                <button class="btn-add" onclick="openModal()">
+                    <i class="fa-solid fa-plus"></i> Tambah Siswa
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIS</th>
+                            <th>Nama Lengkap</th>
+                            <th>Kelas</th>
+                            <th>Jurusan</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>123456</td>
+                            <td>Ahmad Fulan</td>
+                            <td>12</td>
+                            <td>IPA</td>
+                            <td>Laki-laki</td>
+                            <td>
+                                <button class="btn-icon edit"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn-icon delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalTambahSiswa">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Siswa Baru</h3>
+                <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="modal-body">
+                <form action="">
+                    <div class="form-group">
+                        <label>NIS</label>
+                        <input type="number" class="form-input" placeholder="Masukkan NIS siswa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" class="form-input" placeholder="Nama lengkap siswa" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Kelas</label>
+                            <select class="form-input">
+                                <option value="">Pilih Kelas</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group half">
+                            <label>Jurusan</label>
+                            <select class="form-input">
+                                <option value="">Pilih Jurusan</option>
+                                <option value="IPA">IPA</option>
+                                <option value="IPS">IPS</option>
+                                <option value="Bahasa">Bahasa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jenis Kelamin</label>
+                        <select class="form-input">
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">Batal</button>
+                        <button type="submit" class="btn-save">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("modalTambahSiswa");
+
+        function openModal() {
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Menutup modal jika user klik area gelap di luar kotak form
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
